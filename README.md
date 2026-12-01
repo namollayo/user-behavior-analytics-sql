@@ -10,6 +10,23 @@ This is the final project of an SQL course taught by [Téo Me Why](https://githu
 - Build behavioral features per user over time windows
 - Produce engagement metrics ready for future machine learning work
 
+### User behavior profile
+
+The final output is a table with one row per user and these features:
+
+1. Number of transactions: lifetime, D7, D14, D28 and D56
+2. Days since the last transaction
+3. Account age (days since the user joined)
+4. Most used product: lifetime, D7, D14, D28 and D56
+5. Current points balance
+6. Points earned: lifetime, D7, D14, D28 and D56
+7. Points spent: lifetime, D7, D14, D28 and D56
+8. Most active days of the week (D28)
+9. Most active time of day (D28)
+10. Engagement in D28 compared with lifetime
+
+Dn means the last n days. For example, D7 covers the last 7 days.
+
 ## Stack
 
 - **SQLite**: the database engine
@@ -20,13 +37,32 @@ This is the final project of an SQL course taught by [Téo Me Why](https://githu
 
 ```
 .
-├── data/              # SQLite database (not versioned)
-├── sql/               # SQL queries
-├── src/
-│   └── db.py          # Connection and query helpers
+├── etl_project.sql    # Query that builds the user behavior profile
+├── etl.py             # Runs the query and saves the result (to be added)
 ├── requirements.txt
 └── README.md
 ```
+
+The data stays local and is not versioned (see `.gitignore`):
+
+```
+├── database.db              # SQLite database
+├── clients.csv
+├── products.csv
+├── transactions.csv
+└── transaction_product.csv
+```
+
+## Data
+
+The database has four tables. Table and column names were translated from Portuguese to English.
+
+| Table | Description |
+|---|---|
+| `clients` | One row per user: social media flags, points balance, creation and update dates |
+| `products` | Products and actions that earn or spend points |
+| `transactions` | Point transactions per user |
+| `transaction_product` | Products included in each transaction |
 
 ## Setup
 
@@ -43,30 +79,14 @@ This is the final project of an SQL course taught by [Téo Me Why](https://githu
    pip install -r requirements.txt
    ```
 
-3. Place the course database at `data/database.db`. To use another location, set the `DB_PATH` environment variable.
-
-4. Check the setup:
-
-   ```bash
-   python src/db.py
-   ```
-
-   It prints the SQLite version and the tables found in the database.
+3. Place the course database at the project root as `database.db`.
 
 ## Usage
 
-Save queries in `sql/` and run them from Python:
+Run the query directly with SQLite:
 
-```python
-from src.db import read_query, run_query
-
-df = run_query(read_query("my_query.sql"))
-```
-
-Queries can take named parameters, such as a reference date for a time window:
-
-```python
-run_query("SELECT * FROM my_table WHERE date < :ref_date", ref_date="2024-06-01")
+```bash
+sqlite3 -header -column database.db < etl_project.sql
 ```
 
 ## Credits

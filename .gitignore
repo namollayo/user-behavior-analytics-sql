@@ -1,8 +1,13 @@
+# Data (SQLite database and raw CSVs stay local)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.csv
+
 # Python
 __pycache__/
 *.py[cod]
-*.egg-info/
-.pytest_cache/
 .ipynb_checkpoints/
 
 # Virtual environments
@@ -13,14 +18,6 @@ env/
 # Environment variables
 .env
 .env.*
-
-# Data (SQLite databases and raw files stay local)
-data/*
-!data/.gitkeep
-*.db
-*.sqlite
-*.sqlite3
-*.db-journal
 
 # Editors and OS
 .vscode/
